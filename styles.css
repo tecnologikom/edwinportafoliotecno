@@ -126,3 +126,29 @@ footer {
     color: #008800;
     margin-top: 20px;
 }
+/* Estilo para el botón de Telegram */
+.telegram-button-container {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.telegram-btn {
+    display: inline-block;
+    background-color: rgba(0, 40, 0, 0.5);
+    border: 2px solid #00ff00;
+    color: #00ff00;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 1.1em;
+    font-family: 'Share Tech Mono', monospace;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+}
+
+.telegram-btn:hover {
+    background-color: #00ff00;
+    color: #000000;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+    transform: scale(1.05);
+}
