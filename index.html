@@ -72,6 +72,77 @@
             <li>Edwin Leónidas Escárate Ruíz. Derechos reservados</li>
         </footer>
     </div>
+<!-- Widget de Chat Flotante -->
+<div id="chat-button">
+    <span>💬</span>
+</div>
 
+<div id="chat-window">
+    <div class="chat-header">EdwinBot</div>
+    <div id="chat-messages"></div>
+    <div class="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Escribe un mensaje...">
+        <button id="chat-send">Enviar</button>
+    </div>
+</div>
+
+<!-- Lógica del Chat (JavaScript) -->
+<script>
+    const chatButton = document.getElementById('chat-button');
+    const chatWindow = document.getElementById('chat-window');
+    const chatMessages = document.getElementById('chat-messages');
+    const chatInput = document.getElementById('chat-input');
+    const chatSend = document.getElementById('chat-send');
+
+    // Abrir/Cerrar ventana
+    chatButton.onclick = () => {
+        chatWindow.style.display = chatWindow.style.display === 'flex' ? 'none' : 'flex';
+    };
+
+    async function enviarMensaje() {
+        const texto = chatInput.value.trim();
+        if (!texto) return;
+
+        // Mostrar mensaje del usuario
+        chatMessages.innerHTML += `<div class="msg-user"><span>${texto}</span></div>`;
+        chatInput.value = '';
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        try {
+            // IMPORTANTE: Cambia esta URL por la de tu servicio en Render
+            const RENDER_URL = 'https://edwinportfoliotechbot-1.onrender.com/api/chat';
+            
+            const response = await fetch(RENDER_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: texto })
+            });
+            
+            const data = await response.json();
+            
+            // Mostrar respuesta del bot
+            if(data.reply) {
+                chatMessages.innerHTML += `<div class="msg-bot"><span>${data.reply}</span></div>`;
+            } else {
+                chatMessages.innerHTML += `<div class="msg-bot"><span>Error: No se recibió respuesta.</span></div>`;
+            }
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+        } catch (error) {
+            chatMessages.innerHTML += `<div class="msg-bot"><span>Error de conexión con el bot.</span></div>`;
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+    }
+
+    chatSend.onclick = enviarMensaje;
+    
+    // Enviar con la tecla Enter
+    chatInput.addEventListener('keypress', (e) => { 
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            enviarMensaje(); 
+        }
+    });
+</script>
 </body>
 </html>
