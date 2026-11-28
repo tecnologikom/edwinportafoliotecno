@@ -73,20 +73,19 @@
         </footer>
     </div>
 <!-- Widget de Chat Flotante -->
-<div id="chat-button">
-    <span>💬</span>
+<div id="chat-button" style="position:fixed; bottom:20px; right:20px; width:60px; height:60px; background:#00ff00; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 0 15px #00ff00; z-index:1000;">
+    <span style="color:black; font-size:30px;">💬</span>
 </div>
 
-<div id="chat-window">
-    <div class="chat-header">Neo the chosen</div>
-    <div id="chat-messages"></div>
-    <div class="chat-input-area">
-        <input type="text" id="chat-input" placeholder="Escribe un mensaje...">
-        <button id="chat-send">Enviar</button>
+<div id="chat-window" style="display:none; position:fixed; bottom:90px; right:20px; width:320px; height:450px; background:#111; border:2px solid #00ff00; border-radius:10px; flex-direction:column; z-index:1000; font-family:monospace;">
+    <div style="padding:10px; background:#00ff00; color:black; font-weight:bold; text-align:center;">EdwinBot</div>
+    <div id="chat-messages" style="flex:1; padding:10px; overflow-y:auto; color:#00ff00; font-size:0.9em; display:flex; flex-direction:column; gap:8px;"></div>
+    <div style="display:flex; padding:10px; border-top:1px solid #00ff00; background:#0a0a0a;">
+        <input type="text" id="chat-input" placeholder="Escribe un mensaje..." style="flex:1; background:transparent; border:1px solid #00ff00; color:#00ff00; padding:8px; border-radius:5px; outline:none; font-family:monospace;">
+        <button id="chat-send" style="background:#00ff00; color:black; border:none; padding:8px 12px; margin-left:8px; border-radius:5px; cursor:pointer; font-weight:bold;">Enviar</button>
     </div>
 </div>
 
-<!-- Lógica del Chat (JavaScript) -->
 <script>
     const chatButton = document.getElementById('chat-button');
     const chatWindow = document.getElementById('chat-window');
@@ -94,7 +93,6 @@
     const chatInput = document.getElementById('chat-input');
     const chatSend = document.getElementById('chat-send');
 
-    // Abrir/Cerrar ventana
     chatButton.onclick = () => {
         chatWindow.style.display = chatWindow.style.display === 'flex' ? 'none' : 'flex';
     };
@@ -102,47 +100,28 @@
     async function enviarMensaje() {
         const texto = chatInput.value.trim();
         if (!texto) return;
-
-        // Mostrar mensaje del usuario
-        chatMessages.innerHTML += `<div class="msg-user"><span>${texto}</span></div>`;
+        chatMessages.innerHTML += `<div style="text-align:right;"><span style="background:#004400; padding:6px 10px; border-radius:8px; display:inline-block; color:white;">${texto}</span></div>`;
         chatInput.value = '';
         chatMessages.scrollTop = chatMessages.scrollHeight;
 
+        // --- REEMPLAZA ESTA URL CON LA DE TU SERVICIO EN RENDER ---
+        const RENDER_URL = 'https://TU-SERVICIO.onrender.com/api/chat'; 
+        
         try {
-            // IMPORTANTE: Cambia esta URL por la de tu servicio en Render
-            const RENDER_URL = 'https://edwinportfoliotechbot-1.onrender.com/api/chat';
-            
             const response = await fetch(RENDER_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ message: texto })
             });
-            
             const data = await response.json();
-            
-            // Mostrar respuesta del bot
-            if(data.reply) {
-                chatMessages.innerHTML += `<div class="msg-bot"><span>${data.reply}</span></div>`;
-            } else {
-                chatMessages.innerHTML += `<div class="msg-bot"><span>Error: No se recibió respuesta.</span></div>`;
-            }
+            chatMessages.innerHTML += `<div style="text-align:left;"><span style="background:#003300; padding:6px 10px; border-radius:8px; display:inline-block; color:#00ff00; border:1px solid #005500;">${data.reply || 'Error'}</span></div>`;
             chatMessages.scrollTop = chatMessages.scrollHeight;
-            
         } catch (error) {
-            chatMessages.innerHTML += `<div class="msg-bot"><span>Error de conexión con el bot.</span></div>`;
-            chatMessages.scrollTop = chatMessages.scrollHeight;
+            chatMessages.innerHTML += `<div style="color:red;">Error de conexión.</div>`;
         }
     }
-
     chatSend.onclick = enviarMensaje;
-    
-    // Enviar con la tecla Enter
-    chatInput.addEventListener('keypress', (e) => { 
-        if (e.key === 'Enter') {
-            e.preventDefault();
-            enviarMensaje(); 
-        }
-    });
+    chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') { e.preventDefault(); enviarMensaje(); } });
 </script>
 </body>
 </html>
