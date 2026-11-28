@@ -152,3 +152,135 @@ footer {
     box-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
     transform: scale(1.05);
 }
+/* --- ESTILOS DEL WIDGET DE CHAT (BOT) --- */
+
+/* Botón flotante */
+#chat-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background-color: #00ff00;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 15px #00ff00;
+    z-index: 1000;
+    transition: transform 0.2s;
+}
+
+#chat-button:hover {
+    transform: scale(1.1);
+}
+
+#chat-button span {
+    color: #000000;
+    font-size: 30px;
+}
+
+/* Ventana de chat (oculta por defecto) */
+#chat-window {
+    display: none; /* El JS lo cambia a 'flex' */
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 320px;
+    height: 450px;
+    background-color: #111111;
+    border: 2px solid #00ff00;
+    border-radius: 10px;
+    flex-direction: column;
+    z-index: 1000;
+    font-family: 'Share Tech Mono', monospace;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+}
+
+/* Cabecera del chat */
+.chat-header {
+    padding: 10px;
+    background-color: #00ff00;
+    color: #000000;
+    font-weight: bold;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    text-align: center;
+}
+
+/* Área de mensajes */
+#chat-messages {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    color: #00ff00;
+    font-size: 0.9em;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Burbujas de mensajes */
+.msg-user {
+    text-align: right;
+}
+
+.msg-user span {
+    background: #004400;
+    padding: 6px 10px;
+    border-radius: 8px 8px 0px 8px;
+    display: inline-block;
+    color: #ffffff;
+}
+
+.msg-bot {
+    text-align: left;
+}
+
+.msg-bot span {
+    background: #003300;
+    padding: 6px 10px;
+    border-radius: 8px 8px 8px 0px;
+    display: inline-block;
+    color: #00ff00;
+    border: 1px solid #005500;
+}
+
+/* Área de entrada de texto */
+.chat-input-area {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #00ff00;
+    background: #0a0a0a;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+#chat-input {
+    flex: 1;
+    background: transparent;
+    border: 1px solid #00ff00;
+    color: #00ff00;
+    padding: 8px;
+    border-radius: 5px;
+    outline: none;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+#chat-send {
+    background: #00ff00;
+    color: #000000;
+    border: none;
+    padding: 8px 12px;
+    margin-left: 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: 'Share Tech Mono', monospace;
+    transition: background 0.2s;
+}
+
+#chat-send:hover {
+    background: #00cc00;
+}
