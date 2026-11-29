@@ -24,9 +24,9 @@ body {
 
 /* Foto de perfil */
 .foto-perfil {
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
+    width: 1600px;
+    height: 160px;
+    border-radius: 70%;
     object-fit: cover;
     border: 2px solid #00ff00;
     display: block;
