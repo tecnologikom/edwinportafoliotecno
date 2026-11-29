@@ -111,9 +111,10 @@
             const data = await response.json();
             chatMessages.innerHTML += `<div style="text-align:left;"><span style="background:#003300; padding:6px 10px; border-radius:8px; display:inline-block; color:#00ff00; border:1px solid #005500;">${data.reply || 'Error'}</span></div>`;
             chatMessages.scrollTop = chatMessages.scrollHeight;
-        } catch (error) {
-            chatMessages.innerHTML += `<div style="color:red;">Error de conexión.</div>`;
-        }
+    } catch (error) {
+    console.error("Detalle del error de conexión:", error);
+    chatMessages.innerHTML += `<div style="color:red;">Error: ${error.message}. Revisa la consola (F12) para más detalles.</div>`;
+}
     }
     chatSend.onclick = enviarMensaje;
     chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') { e.preventDefault(); enviarMensaje(); } });
